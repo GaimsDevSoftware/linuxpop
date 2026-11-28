@@ -172,3 +172,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the full plugin API.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Docs & guides
+
+- Overview of all GaimsDevSoftware apps: https://gaimsdevsoftware.github.io/hub/apps/linuxpop.html
+- Guide: PopClip for Linux — free, open-source alternative on Wayland: https://gaimsdevsoftware.github.io/hub/blog/popclip-alternativ-linux.html
