@@ -5,11 +5,11 @@
 # uv.lock): two programs on one NPU must not run different OpenVINO releases.
 # Bump it in step with them; `ovfetch detect` reports the range your NPU driver
 # is known to work with.
-openvino==2026.4.1
-openvino-genai==2026.4.1.0
-openvino-tokenizers==2026.4.1.0
+openvino==2026.5.0
+openvino-genai==2026.5.0.0
+openvino-tokenizers==2026.5.0.0
 rapidocr>=3.10
 huggingface_hub>=0.30
 tqdm>=4.66
 # Read aloud. vinoSpeak pins the same OpenVINO as above; bump it in step.
-vinospeak==0.1.1
+vinospeak==1.2.0

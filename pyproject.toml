@@ -24,13 +24,13 @@ tray = ["PySide6>=6.5"]
 
 # Offline AI, pinned like requirements-ai.txt (keep the two in step)
 ai = [
-    "openvino==2026.4.1",
-    "openvino-genai==2026.4.1.0",
-    "openvino-tokenizers==2026.4.1.0",
+    "openvino==2026.5.0",
+    "openvino-genai==2026.5.0.0",
+    "openvino-tokenizers==2026.5.0.0",
     "rapidocr>=3.10",
     "huggingface_hub>=0.30",
     "tqdm>=4.66",  # vino_ai/models.py imports it for the download progress bar
-    "vinospeak==0.1.1",  # read aloud
+    "vinospeak==1.2.0",  # read aloud
 ]
 
 # ── uv ────────────────────────────────────────────────────────────────────────
