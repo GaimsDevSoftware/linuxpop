@@ -10,6 +10,18 @@ hand-refined. The release workflow reads its notes from here, so edits stick.
 
 ## [Unreleased]
 
+## [1.8.4] - 2026-12-12
+
+### 🐛 Bug Fixes
+
+- The NPU compiles the language model with `GENERATE_HINT=BEST_PERF`. With the default, Meteor Lake NPUs decoded Gemma 4 into garbage after the first word ([#165](https://github.com/karanshukla/vinoPop/issues/165)). The first NPU load after upgrading recompiles once.
+- An answer that uses its whole length budget but shows almost no text (an NPU compiler older than OpenVINO 2026.3 decodes Gemma 4 to NaN, openvino#35222) is rerun on the GPU or CPU, and that device is skipped until its driver, compiler, OpenVINO or model changes.
+- `vinopop --doctor` warns when the NPU compiler predates OpenVINO 2026.3 and says how to update it.
+
+### 🎨 Changed
+
+- Docs and user-facing UI text are simpler.
+
 ## [1.8.3] - 2026-12-06
 
 ### ⚙️ Dependencies
@@ -341,7 +353,8 @@ Wayland is KDE only (other compositors run under XWayland).
 Versions before 1.0.0 are LinuxPop's; see its
 [releases](https://github.com/GaimsDevSoftware/linuxpop/releases).
 
-[Unreleased]: https://github.com/karanshukla/vinoPop/compare/v1.8.3...HEAD
+[Unreleased]: https://github.com/karanshukla/vinoPop/compare/v1.8.4...HEAD
+[1.8.4]: https://github.com/karanshukla/vinoPop/compare/v1.8.3...v1.8.4
 [1.8.3]: https://github.com/karanshukla/vinoPop/compare/v1.8.2...v1.8.3
 [1.8.2]: https://github.com/karanshukla/vinoPop/compare/v1.8.1...v1.8.2
 [1.8.1]: https://github.com/karanshukla/vinoPop/compare/v1.8.0...v1.8.1
