@@ -326,6 +326,7 @@ def test_cache_key_changes_with_model_revision_and_openvino(model):
     assert key != llm.cache_key(model, "2026.5.0")
     other = models.LLM_MODELS["gemma-4-e4b"]
     assert key != llm.cache_key(other, "2026.4.1-1234-abc/def")
+    assert key.endswith("-best_perf")
 
 
 def test_prune_keeps_only_the_current_key_and_leaves_ocr_alone(ov_cache):

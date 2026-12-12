@@ -1217,3 +1217,10 @@ def test_forced_npu_that_answers_empty_is_rerun_every_time_but_notified_once(loa
         assert llm.run("explain", "what is a CPU").text == "A CPU runs programs."
     assert tried == ["NPU", "GPU", "NPU", "GPU"]
     assert len(notes) == 1
+
+
+def test_npu_compiles_the_best_perf_generate_graph(tmp_path):
+    npu = llm._pipeline_props("NPU", tmp_path)
+    assert npu["GENERATE_HINT"] == "BEST_PERF"
+    assert npu["MAX_PROMPT_LEN"] == llm.MAX_PROMPT_LEN
+    assert llm._pipeline_props("GPU", tmp_path) == {"CACHE_DIR": str(tmp_path)}

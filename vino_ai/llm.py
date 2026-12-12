@@ -40,6 +40,10 @@ _PROMPT_MARGIN = 96
 # Seconds per device. A first NPU compile of a big model can take minutes.
 LOAD_TIMEOUT = 120.0
 # The NPU decoder emits NaNs on a single-token step (openvino#35222).
+# The NPU's default generate graph (FAST_COMPILE) decodes Gemma 4 into garbage
+# after the first token on Meteor Lake, with any compiler; BEST_PERF matches the
+# CPU (jamesburton/dotLLM#1238, measured there on a Core Ultra 7 155H; #165).
+NPU_GENERATE_HINT = "BEST_PERF"
 _NPU_MIN_NEW_TOKENS = 2
 _BUDGET_PER_INPUT_TOKEN = 1.5
 _BUDGET_FLOOR = 64
@@ -193,9 +197,11 @@ def _ov_version() -> str:
 
 
 def cache_key(model: models.LlmModel, ov_version: str) -> str:
-    """LLM_CACHE folder name for this model, revision and OpenVINO build (pinned by
+    """LLM_CACHE folder name for this model, revision, OpenVINO build and NPU
+    generate hint, so a blob compiled under another hint is never loaded and
+    gets pruned (pinned by
     `tests/test_model_integrity.py::test_cache_key_changes_with_model_revision_and_openvino`)."""
-    raw = f"{model.key}@{model.revision[:12]}-ov{ov_version}"
+    raw = f"{model.key}@{model.revision[:12]}-ov{ov_version}-{NPU_GENERATE_HINT.lower()}"
     return re.sub(r"[^A-Za-z0-9@._-]+", "_", raw)
 
 
@@ -343,9 +349,15 @@ def _load_status(dev: str, cache: Path) -> str:
 
 
 def _pipeline_props(dev: str, cache: Path) -> dict[str, object]:
+    """Compile options per device (pinned by
+    `tests/test_vino_ai.py::test_npu_compiles_the_best_perf_generate_graph`)."""
     props: dict[str, object] = {"CACHE_DIR": str(cache)}
     if dev == "NPU":
-        props.update(MAX_PROMPT_LEN=MAX_PROMPT_LEN, MIN_RESPONSE_LEN=MIN_RESPONSE_LEN)
+        props.update(
+            MAX_PROMPT_LEN=MAX_PROMPT_LEN,
+            MIN_RESPONSE_LEN=MIN_RESPONSE_LEN,
+            GENERATE_HINT=NPU_GENERATE_HINT,
+        )
     return props
 
 
